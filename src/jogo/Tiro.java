@@ -1,59 +1,41 @@
 package jogo;
 
-import jplay.Sprite;
-import jplay.URL;
+import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
 
-public class Tiro extends Sprite{
-	
-	public static final int LEFT = 1, RIGHT = 2, STOP = 3, UP = 4, DOWN = 5;
-	
-	protected static final int VELOCIDADE_TIRO = 5;
-	protected int caminho = STOP;
-	protected boolean movendo = false;
-	protected int direcao = 3;
-	
+/** Jato de água. Vai em qualquer ângulo (a imagem é girada). */
+public class Tiro {
 
-	public Tiro(double x, double y, int caminho) {
-		super(URL.sprite("tiro.png"), 12);
-		this.caminho = caminho;
+	public static final double VELOCIDADE = 440;
+	public static final double ALCANCE = 0.75; // segundos de vida
+	public static final double RAIO = 6;
+
+	public double x, y, vx, vy, angulo;
+	public double vida = ALCANCE;
+	public double dano = 1;
+	public boolean ativo = true;
+	private double anim = 0;
+
+	public Tiro(double x, double y, double angulo) {
 		this.x = x;
 		this.y = y;
+		this.angulo = angulo;
+		this.vx = Math.cos(angulo) * VELOCIDADE;
+		this.vy = Math.sin(angulo) * VELOCIDADE;
 	}
-	
-	public void move() {
-		if(caminho == LEFT) {
-			this.x -= VELOCIDADE_TIRO;
-			if(direcao != 1) {
-				setSequence(3, 6);
-			}
-			movendo = true;
-		}
-		if(caminho == RIGHT) {
-			this.x += VELOCIDADE_TIRO;
-			if(direcao != 2) {
-				setSequence(6, 9);
-			}
-			movendo = true;
-		}
-		if(caminho == UP) {
-			this.y -= VELOCIDADE_TIRO;
-			if(direcao != 4) {
-				setSequence(9, 12);
-			}
-			movendo = true;
-		}
-		if(caminho == DOWN || caminho == STOP) {
-			this.y += VELOCIDADE_TIRO;
-			if(direcao != 5) {
-				setSequence(0, 3);
-			}
-			movendo = true;
-		}
 
-		if(movendo) {
-			update();
-			movendo = false;
-		}
+	public void desenhar(Graphics2D g) {
+		anim += 0.016;
+		// Quadros 6..8 da folha são o jato apontando para a direita
+		BufferedImage q = Recursos.tiro[6 + (int) (anim * 14) % 3];
+		AffineTransform t = g.getTransform();
+		g.translate(x, y);
+		g.rotate(angulo);
+		// some um pouco no fim do alcance
+		if (vida < 0.12)
+			g.scale(vida / 0.12, vida / 0.12);
+		g.drawImage(q, -q.getWidth() / 2 - 2, -q.getHeight() / 2 - 1, null);
+		g.setTransform(t);
 	}
 }
-

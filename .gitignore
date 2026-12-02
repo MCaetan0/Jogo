@@ -1,0 +1,15 @@
+# Build / IDE
+bin/
+.settings/
+.classpath
+.project
+*.class
+
+# Artefatos locais
+*.jar
+!lib/*.jar
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

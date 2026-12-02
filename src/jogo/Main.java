@@ -1,36 +1,12 @@
 package jogo;
 
-
-import jplay.GameImage;
-import jplay.Keyboard;
-import jplay.URL;
-import jplay.Window;
-
+/** Ponto de entrada do City Guardian. */
 public class Main {
 
 	public static void main(String[] args) {
+		// Impede o Windows de ampliar a janela sozinho (DPI); o próprio jogo cuida da escala.
+		System.setProperty("sun.java2d.uiScale", "1");
 
-		Window janela = new Window(800, 600);
-		GameImage plano = new GameImage(URL.sprite("menu.jpg"));
-		GameImage historia = new GameImage(URL.sprite("historia.jpg"));
-		Keyboard teclado = janela.getKeyboard();
-		plano.draw();
-		janela.update();
-		
-		while(true) {
-
-			if(teclado.keyDown(Keyboard.ENTER_KEY)) {
-				historia.draw();
-				janela.update();
-			}
-			if(teclado.keyDown(Keyboard.A_KEY)) {
-				new Cenario1(janela);
-				
-			}
-		}
-		
-		
-		
+		new Jogo().iniciar();
 	}
-
 }
